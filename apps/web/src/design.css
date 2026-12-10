@@ -1,0 +1,26 @@
+.review-note textarea { border: 1px solid var(--line-strong); color: var(--text); border-radius: 8px; padding: 7px 9px; background: var(--surface); }
+.scope-model-actions { margin-left: auto; }
+.design-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.button[aria-pressed="true"] { background: var(--blue-soft); border-color: #b7c4e5; color: var(--blue); }
+.file-label { color: var(--muted); margin: 8px 0; font-size: 13px; }
+.file-label a, .decision-panel a, .empty a { color: var(--blue); text-decoration: underline; }
+.preview-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr); gap: 17px; padding: 16px; }
+.elevation { display: grid; background: var(--surface-soft); border: 1px solid var(--line); gap: 4px; padding: 8px; border-radius: 8px; overflow-x: auto; align-content: start; }
+.elevation button { min-height: 48px; padding: 4px; overflow-wrap: anywhere; background: #e4ebfc; color: var(--ink); border: 1px solid #aebbdf; border-radius: 5px; }
+.elevation button:hover, .elevation button[aria-pressed="true"] { background: #d8e1fa; border-color: var(--blue-mid); color: var(--blue); }
+.part-properties { margin: 0; display: grid; align-content: start; grid-template-columns: minmax(78px, auto) minmax(0, 1fr); gap: 6px 10px; }
+.part-properties dt { color: var(--muted); }
+.part-properties dd { margin: 0; overflow-wrap: anywhere; }
+.version-select { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; display: grid; gap: 4px; max-height: 170px; overflow-y: auto; }
+.version-select label { display: flex; gap: 6px; align-items: baseline; }
+.review-note { display: grid; gap: 6px; font-weight: 630; margin: 0 0 12px; max-width: 590px; color: var(--ink); }
+.review-note textarea { font-weight: 400; }
+.decision-panel { padding: 11px 16px 1px; }
+.event-list { margin: 9px 0 0; padding-left: 18px; }
+.event-list li { padding: 4px 0; color: var(--ink); font-size: 13px; }
+.event-list time { margin-right: 7px; color: var(--muted); }
+.event-list p { margin: 3px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .preview-layout { grid-template-columns: 1fr; gap: 10px; }
+}
+

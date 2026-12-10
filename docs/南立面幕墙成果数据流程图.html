@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>南立面幕墙成果 · 物料对账样例｜数据流程图</title>
+<style>
+:root{color-scheme:light;--navy:#0c2340;--ink:#172e49;--muted:#4d6077;--line:#d4dfeb;--paper:#f2f6fa;--white:#fff;--mint:#126b61;--mint-bg:#e7f7f2;--blue:#145697;--blue-bg:#e8f2fd;--amber:#824704;--amber-bg:#fff2da}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-size:15px;line-height:1.65}
+main{max-width:1264px;margin:auto;padding:32px clamp(14px,4vw,46px) 62px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,5.4vw,44px);line-height:1.2;letter-spacing:-.04em}h2{font-size:clamp(20px,3vw,24px);line-height:1.3}h3{font-size:17px;line-height:1.4}
+header{padding:clamp(20px,5vw,46px);background:var(--navy);color:var(--white);border-radius:18px;border-bottom:4px solid #4cc6ad}
+header p{margin-top:12px;color:#d9e7f5}header strong{color:#fff}header .open{color:white;border-color:#7693b1}
+.meta{display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;margin-top:22px}code{font-size:.94em;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 34px}.summary div{padding:15px;background:var(--white);border:1px solid var(--line);border-radius:12px}.summary b{display:block;font-size:18px}.summary p{font-size:13px;color:var(--muted)}
+section{margin-top:28px}section>.intro{margin:.45rem 0 15px;color:var(--muted)}
+.chain{position:relative;list-style:none;padding:0;margin:15px 0 0;display:grid;gap:14px}.chain::before{content:"";position:absolute;top:20px;bottom:20px;left:12px;border-left:2px solid #93aec7}
+.card{position:relative;margin-left:31px;background:var(--white);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:minmax(155px,27%) 1fr;gap:16px;align-items:start;padding:15px 18px}
+.card::before{content:"";position:absolute;left:-26px;top:21px;width:11px;height:11px;border:2px solid #5387b2;border-radius:50%;background:var(--paper)}
+.card p+p{margin-top:6px}.where{display:block;font-size:13px;color:var(--muted);margin-top:4px}.facts{display:grid;gap:6px}.published{background:var(--blue-bg);border-color:#a6c8ea}.published::before{border-color:var(--blue);background:var(--blue)}
+a{color:var(--blue);text-underline-offset:.16em}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #dd9b29;outline-offset:3px}.open{display:inline-flex;align-items:center;gap:.4em;border:1px solid #a8bfd6;border-radius:7px;padding:3px 8px;text-decoration:none;font-size:13px;font-weight:650;max-width:100%}.open:hover{background:var(--blue);color:white}.links{display:flex;align-items:flex-start;flex-wrap:wrap;gap:7px;margin-top:2px}
+.branchline{height:25px;border-left:2px solid #a4bad0;margin-left:calc(50% - 1px)}.branches{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:13px}.branches::before{content:"";position:absolute;top:0;left:calc(25% - 4px);right:calc(25% - 4px);height:13px;border:2px solid #a4bad0;border-bottom:0;border-radius:9px 9px 0 0}
+.branch{padding:17px;border:1px solid var(--line);border-top:3px solid #c98225;background:var(--white);border-radius:12px;min-width:0}.branch.materials{border-top-color:#269282}.branch p{margin-top:.45rem}.branch .links{margin-top:12px}
+.status{display:inline-block;width:fit-content;font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;margin-bottom:7px;background:var(--amber-bg);color:var(--amber)}.status.done{background:var(--mint-bg);color:var(--mint)}
+.mini{padding-left:21px;margin:9px 0 0}.mini li+li{margin-top:7px}
+.table-wrap{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:auto;margin-top:13px;scrollbar-color:#9eafc0 transparent}
+table{border-collapse:collapse;width:100%;line-height:1.45;text-align:left}table.wide{min-width:755px}table.trace{min-width:655px}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:middle}thead th{background:#eaf1f8;color:var(--ink);white-space:nowrap}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tbody th{font-weight:650}tbody tr:last-child>*{border-bottom:0}tbody tr:hover{background:#f4f8fc}td small,th small{font-size:12px;color:var(--muted);display:block;font-weight:400}.callout{color:var(--amber);font-size:13px;font-weight:650}
+details{margin-top:17px}summary{cursor:pointer;background:var(--white);border:1px solid var(--line);padding:12px;border-radius:9px;font-weight:700;color:var(--blue)}
+.note{font-size:13px;color:var(--muted);margin-top:9px}.meta button{margin-left:auto;border:1px solid #7693b1;border-radius:7px;padding:5px 11px;background:transparent;color:#fff;font:inherit;cursor:pointer}.meta button:hover{background:#264761}
+@media(max-width:720px){main{padding-top:14px}.summary{grid-template-columns:1fr;margin-bottom:20px}.card{grid-template-columns:1fr;gap:7px}.branches{grid-template-columns:1fr;padding:0}.branches::before,.branchline{display:none}.meta button{margin-left:0}}
+@media print{body{background:white;font-size:10pt}main{padding:0;max-width:none}header{padding:15pt;background:white;color:var(--ink);border:1px solid var(--line);border-bottom:3px solid var(--mint);border-radius:6px}header p,header strong{color:var(--ink)}header .open{color:var(--ink)}.meta button{display:none}.summary{grid-template-columns:repeat(3,1fr);margin-bottom:12pt}.card{grid-template-columns:minmax(110px,25%) 1fr}.branches{display:grid;grid-template-columns:1fr 1fr;padding:13px 0 0}.branches::before,.branchline{display:block}.card,.branch,.summary div,tr{break-inside:avoid}.table-wrap{overflow:visible}table.wide,table.trace{min-width:0;width:100%;font-size:8pt}thead{display:table-header-group}}
+</style>
+</head>
+<body><main>
+<header>
+  <h1>南立面幕墙成果 · 物料对账样例</h1>
+  <p><strong>幕墙全流程演练项目</strong> <code>CW-SIM-01</code>　/　南立面 <code>SOUTH-SAMPLE</code></p>
+  <div class="meta"><span>发布成果 <code>CW-SIM-01-000005</code> · V1</span><a class="open" href="http://127.0.0.1:5173/modules/workflow/release?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05">查看发布版<span aria-hidden="true">↗</span></a><button type="button" onclick="window.print()">打印或保存为 PDF</button></div>
+</header>
+
+<div class="summary" aria-label="样例进展">
+  <div><b>设计成果已发布</b><p>2026年12月3日 23:56 · 关联南立面 IFC V1</p></div>
+  <div><b>施工可读取发布版</b><p>施工进度、事件、现场问题当前均为 0 条</p></div>
+  <div><b>12 张物料单据已生效</b><p>可回查采购、入库、领用、耗用与退回</p></div>
+</div>
+
+<section aria-labelledby="flow">
+  <h2 id="flow">数据从 BIM 流转到发布成果</h2>
+  <p class="intro">打开系统节点前，在右上角「切换测试身份」选择对应账号。各节点使用同一项目和南立面区域。</p>
+  <ol class="chain">
+    <li class="card">
+      <div><h3>导入 IFC 并确认算量</h3><span class="where">BIM 模型管理 → 导入与转换／构件关联</span></div>
+      <div class="facts"><p>设计师 <code>designer</code> 导入「幕墙计件演练.ifc」，得到 <code>SIM-SOUTH-BIM V1</code>。将 <code>IFC-22</code>、<code>IFC-26</code> 关联到构件类型 <code>SIM-PANEL</code> 和基础数据里的材料 <code>SIM-GLASS</code>，两块各计 1 件，确认设计量 <strong>2 件</strong>。</p><div class="links"><a class="open" href="http://127.0.0.1:5173/modules/bim/components?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;model=bc762c66-797b-498a-9744-80915ad5c581">查模型、构件及算量<span aria-hidden="true">↗</span></a></div></div>
+    </li>
+    <li class="card">
+      <div><h3>建设计任务并送审</h3><span class="where">流程管控 → 设计任务与进度／设计成果与提交</span></div>
+      <div class="facts"><p>设计师 <code>designer</code> 在「南立面设计成果样例」<code>CW-SIM-01-000002</code> 内选定模型版本并提交。系统把模型版本、已确认的算量和送审附件保存为成果 V1，生成审批单 <code>CW-SIM-01-000006</code>。这份样例的附件栏为空，模型以 IFC 提供。</p><div class="links"><a class="open" href="http://127.0.0.1:5173/modules/workflow/tasks?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05">查南立面任务<span aria-hidden="true">↗</span></a><a class="open" href="http://127.0.0.1:5173/approvals/a4994079-deae-4cd3-b738-546e2c3061cd">查成果送审单<span aria-hidden="true">↗</span></a></div></div>
+    </li>
+    <li class="card">
+      <div><h3>专业审核与成果复审</h3><span class="where">我的审批 → 待我处理／我已处理</span></div>
+      <div class="facts"><p>专业工程师 <code>reviewer</code> 通过专业审核，随后由 设计负责人 <code>lead</code> 通过成果复审。系统将状态转为<strong>待发布</strong>，并抄送备用专业工程师 <code>sim-reviewer</code>。</p><div class="links"><a class="open" href="http://127.0.0.1:5173/approvals/a4994079-deae-4cd3-b738-546e2c3061cd">查处理意见与节点<span aria-hidden="true">↗</span></a></div></div>
+    </li>
+    <li class="card published">
+      <div><h3>发布归档，供下游使用</h3><span class="where">流程管控 → 成果发布与归档</span></div>
+      <div class="facts"><p>项目技术负责人 <code>lead</code> 点击「发布成果」。<strong>发布版 <code>CW-SIM-01-000005 · V1</code></strong> 成为两个业务模块的共同依据。施工读该版关联的模型、构件和图纸附件，物料读该版的确认算量快照。</p><div class="links"><a class="open" href="http://127.0.0.1:5173/modules/workflow/release?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05">查看发布成果和算量归档<span aria-hidden="true">↗</span></a></div></div>
+    </li>
+  </ol>
+  <div class="branchline" aria-hidden="true"></div>
+  <div class="branches">
+    <article class="branch">
+      <span class="status">已取到发布版 · 待实操登记</span><h3>施工联动</h3>
+      <p>施工员 <code>operator</code> 打开「施工联动 → 施工模型」，可从南立面成果 V1 查询 <code>SIM-SOUTH-BIM</code>。发布将成果提供给施工页面，进度与现场问题由人员另行登记。</p>
+      <ol class="mini">
+        <li><b>施工员 <code>operator</code></b> 到「施工记录与复核」登记进度，或到「现场问题与整改」登记、上传附件、提交整改。</li>
+        <li><b>施工经理 <code>verifier</code></b> 在「我的审批」复核。通过后，进度进入该发布版的进度记录，整改结果回到现场问题。</li>
+        <li><b>现场巡检员 <code>field</code></b> 可走「移动端应用 → 提交反馈」，再到「我的反馈」回查处置状态。</li>
+      </ol>
+      <div class="links"><a class="open" href="http://127.0.0.1:5173/modules/construction/model?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05">查看施工模型<span aria-hidden="true">↗</span></a><a class="open" href="http://127.0.0.1:5173/modules/construction/activity?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05">查看施工记录<span aria-hidden="true">↗</span></a><a class="open" href="http://127.0.0.1:5173/modules/construction/issues?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05">查看现场问题<span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="branch materials">
+      <span class="status done">已走通 · 12 张生效单据</span><h3>物料管理</h3>
+      <p>发布时带下玻璃面板的设计量 <strong>2 件</strong>。材料员 <code>operator</code> 从「设计算量清单」生成采购需求草稿 <code>CW-SIM-01-000007</code>，填入拟采购 4 件和调整原因「演练备用量」。</p>
+      <ol class="mini">
+        <li><b>材料员 <code>operator</code></b> 按草稿转采购单，按采购单到货入库，再按批次领用。实耗与退库都要关联原领用单。</li>
+        <li><b>物资主管 <code>verifier</code></b> 在「我的审批」复核每张单据。通过的单据计入库存与对账。</li>
+        <li><b>材料员和物资主管</b> 在「项目物料总览」按发布版对比设计算量与实际，在「批次追溯」回查来源与去向。</li>
+      </ol>
+      <div class="links"><a class="open" href="http://127.0.0.1:5173/modules/materials/quantities?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05">查看设计算量<span aria-hidden="true">↗</span></a><a class="open" href="http://127.0.0.1:5173/modules/materials/purchases?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05">查看采购需求草稿<span aria-hidden="true">↗</span></a><a class="open" href="http://127.0.0.1:5173/modules/materials/overview?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05">打开项目物料总览<span aria-hidden="true">↗</span></a><a class="open" href="http://127.0.0.1:5173/modules/materials/trace?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05">打开批次追溯<span aria-hidden="true">↗</span></a></div>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="balance">
+  <h2 id="balance">发布版 V1 的已生效对账结果</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="样例物料对账表">
+    <table class="wide">
+      <thead><tr><th scope="col">材料 / 用途</th><th scope="col">单位</th><th scope="col" class="num">设计</th><th scope="col" class="num">采购</th><th scope="col" class="num">入库</th><th scope="col" class="num">领用</th><th scope="col" class="num">实耗</th><th scope="col" class="num">退回</th><th scope="col" class="num">仓库余</th><th scope="col" class="num">现场余</th><th scope="col">对账提醒</th></tr></thead>
+      <tbody><tr><th scope="row">玻璃面板<small>SIM-GLASS · 安装材料</small></th><td>件</td><td class="num">2</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td><span class="callout">采购超设计 2 件</span></td></tr>
+<tr><th scope="row">玻璃吸盘<small>SIM-LIFTER · 周转工具</small></th><td>件</td><td class="num">—</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td><span class="callout">算量清单外采购，在用 50%</span></td></tr>
+<tr><th scope="row">密封胶<small>SIM-SEAL · 施工耗材</small></th><td>kg</td><td class="num">—</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td><span class="callout">算量清单外采购，损耗量待登记</span></td></tr></tbody>
+    </table>
+  </div>
+  <p class="note">玻璃实耗 2 件含登记损耗 1 件，损耗率为 50%。仓库余量按入库 − 领用 + 退回计算，现场余量按领用 − 实耗 − 退回计算。工具在用量和工程材料实耗分别统计。</p>
+  <details open>
+    <summary>实际单据与审批记录</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="样例生效单据">
+      <table class="trace">
+        <thead><tr><th scope="col">系统环节与单号</th><th scope="col">业务流水号</th><th scope="col">引用的上游单据</th><th scope="col" class="num">数量</th><th scope="col">审批流水号</th></tr></thead>
+        <tbody><tr><th scope="row">采购单<br><a href="http://127.0.0.1:5173/modules/materials/orders?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=e5ab7275-7498-43af-aa07-b65c45e76eae">SIM-GLASS-ORDER</a></th><td>CW-SIM-01-000008</td><td>CW-SIM-01-000007</td><td class="num">4 件</td><td><a href="http://127.0.0.1:5173/approvals/3173e4f7-ce23-46c3-88c3-ecdeae0cacf6">CW-SIM-01-000009</a></td></tr>
+<tr><th scope="row">到货与入库<br><a href="http://127.0.0.1:5173/modules/materials/receipts?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=d2f109f3-2043-4dba-ae28-70a92ec45446">SIM-GLASS-IN</a></th><td>CW-SIM-01-000010</td><td>SIM-GLASS-ORDER</td><td class="num">4 件</td><td><a href="http://127.0.0.1:5173/approvals/656373ba-e4db-4d45-a938-fa26460e0263">CW-SIM-01-000011</a></td></tr>
+<tr><th scope="row">领用出库<br><a href="http://127.0.0.1:5173/modules/materials/issue?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=b0a0fa00-2e21-42bb-b00e-f5fb2e1b62e6">SIM-GLASS-OUT</a></th><td>CW-SIM-01-000012</td><td>SIM-GLASS-IN</td><td class="num">4 件</td><td><a href="http://127.0.0.1:5173/approvals/5b177386-6ba3-4df6-a7bf-3b6dc91d2a88">CW-SIM-01-000013</a></td></tr>
+<tr><th scope="row">消耗登记<br><a href="http://127.0.0.1:5173/modules/materials/consume?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=f9e3d3d7-bb90-444f-bfbe-24b14c1a6d64">SIM-GLASS-USED</a></th><td>CW-SIM-01-000014</td><td>SIM-GLASS-OUT</td><td class="num">2 件<small>含损耗 1 件</small></td><td><a href="http://127.0.0.1:5173/approvals/0b4bb2de-4fe9-445c-a71e-c5fb3ef28a97">CW-SIM-01-000015</a></td></tr>
+<tr><th scope="row">退回入库<br><a href="http://127.0.0.1:5173/modules/materials/return?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=a8b56f73-70f4-493a-941c-dad68c08f928">SIM-GLASS-BACK</a></th><td>CW-SIM-01-000016</td><td>SIM-GLASS-OUT</td><td class="num">1 件</td><td><a href="http://127.0.0.1:5173/approvals/d751f2aa-623b-4465-9823-41df667ee0cf">CW-SIM-01-000017</a></td></tr>
+<tr><th scope="row">采购单<br><a href="http://127.0.0.1:5173/modules/materials/orders?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=0f26267f-0ab2-4b76-830f-98cb330e7a19">SIM-TOOL-ORDER</a></th><td>CW-SIM-01-000018</td><td>清单外补充采购</td><td class="num">2 件</td><td><a href="http://127.0.0.1:5173/approvals/7554568f-250c-449f-adb5-399943df0d0b">CW-SIM-01-000019</a></td></tr>
+<tr><th scope="row">到货与入库<br><a href="http://127.0.0.1:5173/modules/materials/receipts?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=41e24ed7-61f8-4735-9458-a198f7acbcc3">SIM-TOOL-IN</a></th><td>CW-SIM-01-000020</td><td>SIM-TOOL-ORDER</td><td class="num">2 件</td><td><a href="http://127.0.0.1:5173/approvals/2f9dd5d6-fe67-43a7-afe0-6f3f3aea6054">CW-SIM-01-000021</a></td></tr>
+<tr><th scope="row">领用出库<br><a href="http://127.0.0.1:5173/modules/materials/issue?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=7ec764fe-fa30-4a9b-a32c-51cda83c9266">SIM-TOOL-OUT</a></th><td>CW-SIM-01-000022</td><td>SIM-TOOL-IN</td><td class="num">1 件</td><td><a href="http://127.0.0.1:5173/approvals/52f11fdd-9471-4ed4-928f-212eabd089bb">CW-SIM-01-000023</a></td></tr>
+<tr><th scope="row">采购单<br><a href="http://127.0.0.1:5173/modules/materials/orders?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=f6f06e8e-0639-400e-9786-72d1f40fa62e">SIM-SEAL-ORDER</a></th><td>CW-SIM-01-000024</td><td>清单外补充采购</td><td class="num">4 kg</td><td><a href="http://127.0.0.1:5173/approvals/5d140d22-0c09-4b9e-ac6d-466f78cd8646">CW-SIM-01-000025</a></td></tr>
+<tr><th scope="row">到货与入库<br><a href="http://127.0.0.1:5173/modules/materials/receipts?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=9d6a4ef3-1a74-4980-83a0-4a91081025d5">SIM-SEAL-IN</a></th><td>CW-SIM-01-000026</td><td>SIM-SEAL-ORDER</td><td class="num">4 kg</td><td><a href="http://127.0.0.1:5173/approvals/34490037-00bb-416d-8a7d-e73fe1e36780">CW-SIM-01-000027</a></td></tr>
+<tr><th scope="row">领用出库<br><a href="http://127.0.0.1:5173/modules/materials/issue?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=4267a010-86db-4ddc-9db5-bd274922920b">SIM-SEAL-OUT</a></th><td>CW-SIM-01-000028</td><td>SIM-SEAL-IN</td><td class="num">3 kg</td><td><a href="http://127.0.0.1:5173/approvals/c873279a-8c35-4a7c-8183-0331776ef653">CW-SIM-01-000029</a></td></tr>
+<tr><th scope="row">消耗登记<br><a href="http://127.0.0.1:5173/modules/materials/consume?project=CW-SIM-01&amp;area=SOUTH-SAMPLE&amp;release=974f9ec9-64b0-4bed-93b0-e8613f1eda05&amp;record=ba6aaefa-e5f5-402a-b8eb-4274f445c09a">SIM-SEAL-USED</a></th><td>CW-SIM-01-000030</td><td>SIM-SEAL-OUT</td><td class="num">1 kg</td><td><a href="http://127.0.0.1:5173/approvals/f62b13e9-ed7b-46d7-b97e-5d5bb720d1da">CW-SIM-01-000031</a></td></tr></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+</main></body>
+</html>
+

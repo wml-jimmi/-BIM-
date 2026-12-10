@@ -1,0 +1,28 @@
+.bim-steps { display:flex; align-items:center; flex-wrap:wrap; gap:7px; color:var(--muted); font-size:12px; margin:0 0 14px; }
+.bim-steps a { color:var(--blue); background:var(--blue-soft); padding:5px 9px; border-radius:6px; }
+.bim-steps a.router-link-exact-active { color:white; background:var(--blue); }
+.bim-divider { color:var(--muted); }
+.bim-tools {display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+.bim-tools input,.bim-tools select,.intake-grid select,.intake-extra input:not([type=checkbox]) {border:1px solid var(--line-strong); border-radius:8px; color:var(--text); background:white; padding:7px 9px; min-width:0; max-width:100%; }
+.bim-format {display:flex;gap:6px;padding:5px;background:#fffdf8;border:1px solid var(--cream-line);border-radius:10px;width:fit-content;max-width:100%;margin-bottom:13px;}
+.bim-format button[aria-pressed="true"] {background:var(--blue);color:white;border-color:var(--blue);}
+.bim-table-name {display:grid;gap:2px;min-width:135px;}
+.bim-table td { vertical-align:middle; }
+.bim-table .actions { gap:5px; }
+.bim-version-group {border-top:1px solid var(--line);padding:11px 15px;}
+.bim-version-group:first-of-type {border-top:0;}
+.bim-version-group summary {font-weight:680;}
+.bim-version-group .table-scroll {margin-top:9px;}
+.bim-export-grid,.intake-grid {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(225px,1fr);gap:13px;align-items:start;}
+.intake-jobs {grid-column:1/-1;}
+.intake-guide,.bim-export-card {padding:17px;}
+.intake-guide p,.bim-export-card p {color:var(--muted);margin:8px 0 12px;font-size:13px;}
+.intake-job {padding:13px 17px;border-top:1px solid var(--line);}
+.intake-job-header {display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.intake-job-header p {margin:3px 0 0;color:var(--muted);font-size:12px;}
+.intake-extra {display:flex;gap:8px;align-items:end;flex-wrap:wrap;background:var(--surface-soft);border:1px solid var(--line);padding:11px;margin-top:11px;border-radius:9px;}
+.intake-extra label {display:grid;gap:4px;}
+.intake-extra label:has(input[type=checkbox]) {display:flex;align-items:center;}
+.intake-jobs > .saved,.intake-jobs > .notice {margin-inline:14px;}
+@media(max-width:730px){.bim-export-grid,.intake-grid{grid-template-columns:1fr}}
+

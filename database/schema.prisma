@@ -1,0 +1,609 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum DeliverableStatus {
+  DRAFT
+  DENIED
+  REJECTED
+  PUBLISHED
+  IN_REVIEW
+  APPROVED
+  SUPERSEDED
+}
+
+model Project {
+  id        String          @id @default(uuid()) @db.Uuid
+  code      String          @unique
+  name      String
+  areas     Area[]
+  batches   MaterialBatch[]
+  grants AccessGrant[]
+  templates ApprovalTemplate[]
+  documentSequence ProjectDocumentSequence?
+  createdAt DateTime        @default(now())
+  deletedAt DateTime?
+}
+
+model Area {
+  id           String               @id @default(uuid()) @db.Uuid
+  projectId    String               @db.Uuid
+  building     String?
+  facade       String?
+  code         String
+  name         String
+  project      Project              @relation(fields: [projectId], references: [id])
+  models       ModelVersion[]
+  tasks        DesignTask[]
+  rvtImports   RvtImport[]
+  deliverables DeliverableVersion[]
+  grants AccessGrant[]
+  approvals ApprovalCase[]
+  stock StockDocument[]
+  incomingStock StockDocument[] @relation("StockDestination")
+  dashboardCameras DashboardCamera[]
+
+  @@unique([projectId, code])
+}
+
+model ModelVersion {
+  serialNo String? @unique
+  id           String             @id @default(uuid()) @db.Uuid
+  areaId       String             @db.Uuid
+  modelCode    String
+  version      Int
+  name         String
+  area         Area               @relation(fields: [areaId], references: [id])
+  sourceName   String?
+  sourceKey    String?
+  ifcPreviewKey String?
+  ifcTakeoff    Json?
+  components   ModelComponent[]
+  deliverables DeliverableModel[]
+  rvtImport    RvtImport?
+
+  @@unique([areaId, modelCode, version])
+  @@unique([id, areaId])
+}
+
+enum RvtImportStatus {
+  RECEIVED
+  CONVERTING
+  READY
+  FAILED
+}
+
+model RvtImport {
+  serialNo String? @unique
+  id             String          @id @default(uuid()) @db.Uuid
+  areaId         String          @db.Uuid
+  code           String
+  name           String
+  version        Int
+  discipline     String
+  phase          String
+  sourceName     String
+  sourceKey      String
+  bytes          Int
+  status         RvtImportStatus @default(RECEIVED)
+  message        String?
+  apsUrn         String?
+  conversionProvider String?
+  failureStage String?
+  ifcSizeBytes Float?
+  ifcSizeIsExact Boolean?
+  conversionStartedAt DateTime?
+  conversionNextAt DateTime?
+  leaseUntil DateTime?
+  leaseToken String? @db.Uuid
+  modelVersionId String?         @unique @db.Uuid
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  area           Area            @relation(fields: [areaId], references: [id])
+  modelVersion   ModelVersion?   @relation(fields: [modelVersionId], references: [id], onDelete: Restrict)
+
+  @@unique([areaId, code, version])
+  @@index([status, conversionNextAt])
+}
+
+model ModelComponent {
+  id             String       @id @default(uuid()) @db.Uuid
+  modelVersionId String       @db.Uuid
+  code           String
+  name           String
+  previewRow     Int?
+  previewColumn  Int?
+  ifcGlobalId    String?
+  ifcType        String?
+  siteIssues     SiteIssue[]
+  constructionLinks ConstructionTaskComponent[]
+  stock StockDocument[]
+  componentTypeId String? @db.Uuid
+  componentType ComponentType? @relation(fields: [componentTypeId], references: [id])
+  modelVersion   ModelVersion @relation(fields: [modelVersionId], references: [id])
+
+  @@unique([modelVersionId, code])
+}
+
+model DeliverableVersion {
+  serialNo String? @unique
+  id         String             @id @default(uuid()) @db.Uuid
+  areaId     String             @db.Uuid
+  code       String
+  version    Int
+  title      String
+  status     DeliverableStatus
+  taskId     String? @db.Uuid
+  task       DesignTask? @relation(fields: [taskId, areaId], references: [id, areaId])
+  drawingName String?
+  drawingKey String?
+  bimTakeoff Json?
+  attachments Json?
+  submittedAt DateTime?
+  submittedById String? @db.Uuid
+  submittedBy Account? @relation("DesignSubmissionAuthor", fields: [submittedById], references: [id], onDelete: Restrict)
+  releaseRequests ReleaseRequest[] @relation("PublicationTarget")
+  priorReleaseRequests ReleaseRequest[] @relation("PublicationPrior")
+  revisedByTasks DesignTask[] @relation("DesignRevisionBaseline")
+  events     DesignReviewEvent[]
+  siteIssues SiteIssue[]
+  siteProgress SiteProgress?
+  progressEvents SiteProgressEvent[]
+  constructionTasks ConstructionTask[]
+  stock StockDocument[]
+  activity SiteActivity[]
+  procurementDraft ProcurementDraft?
+  area       Area               @relation(fields: [areaId], references: [id])
+  models     DeliverableModel[]
+
+  @@unique([areaId, code, version])
+  @@unique([id, areaId])
+}
+
+model ProcurementDraft {
+  serialNo String? @unique
+  id                   String             @id @default(uuid()) @db.Uuid
+  deliverableVersionId String             @unique @db.Uuid
+  revision             Int                @default(1)
+  note                 String?
+  lines                Json
+  orders StockDocument[]
+  updatedAt            DateTime           @updatedAt
+  deliverableVersion   DeliverableVersion @relation(fields: [deliverableVersionId], references: [id])
+}
+
+model DeliverableModel {
+  deliverableVersionId String             @db.Uuid
+  modelVersionId       String             @db.Uuid
+  areaId               String             @db.Uuid
+  deliverableVersion   DeliverableVersion @relation(fields: [deliverableVersionId, areaId], references: [id, areaId])
+  modelVersion         ModelVersion       @relation(fields: [modelVersionId, areaId], references: [id, areaId])
+
+  @@id([deliverableVersionId, modelVersionId])
+  @@index([modelVersionId, areaId])
+}
+
+model Material {
+  usage String @default("UNCLASSIFIED")
+  id      String          @id @default(uuid()) @db.Uuid
+  code    String          @unique
+  name    String
+  unit    String
+  category       String?
+  specification  String?
+  componentTypes ComponentType[]
+  batches        MaterialBatch[]
+}
+
+model MaterialBatch {
+  id         String   @id @default(uuid()) @db.Uuid
+  projectId  String   @db.Uuid
+  materialId String   @db.Uuid
+  code       String
+  received   Decimal  @db.Decimal(14, 3)
+  project    Project  @relation(fields: [projectId], references: [id])
+  material   Material @relation(fields: [materialId], references: [id])
+
+  @@unique([projectId, materialId, code])
+}
+
+model StandardRevision {
+  id             String          @id @default(uuid()) @db.Uuid
+  code           String
+  revision       String
+  name           String
+  notes          String?
+  componentTypes ComponentType[]
+
+  @@unique([code, revision])
+}
+
+model ComponentType {
+  id        String             @id @default(uuid()) @db.Uuid
+  code      String             @unique
+  name      String
+  category  String?
+  notes     String?
+  materials Material[]
+  standards StandardRevision[]
+  modelComponents ModelComponent[]
+}
+
+enum DesignReviewAction {
+  DENIED
+  SUBMITTED
+  REJECTED
+  APPROVED
+  PUBLISHED
+}
+
+model DesignTask {
+  serialNo String? @unique
+  id           String               @id @default(uuid()) @db.Uuid
+  areaId       String               @db.Uuid
+  code         String
+  title        String
+  assignee     String?
+  assigneeId String? @db.Uuid
+  assigneeAccount Account? @relation("DesignAssignee", fields: [assigneeId], references: [id], onDelete: Restrict)
+  assignedAt DateTime?
+  assignedById String? @db.Uuid
+  assignedBy Account? @relation("DesignAssigner", fields: [assignedById], references: [id], onDelete: Restrict)
+  scope String?
+  requirements String?
+  deliverableRequirements String?
+  dueDate DateTime? @db.Date
+  attachments Json?
+  baseReleaseId String? @db.Uuid
+  baseRelease DeliverableVersion? @relation("DesignRevisionBaseline", fields: [baseReleaseId, areaId], references: [id, areaId], onDelete: Restrict)
+  area         Area                 @relation(fields: [areaId], references: [id])
+  submissions  DeliverableVersion[]
+  revisionIssues SiteIssue[]
+
+  @@index([assigneeId])
+  @@unique([areaId, code])
+  @@unique([id, areaId])
+}
+
+model ReleaseRequest {
+  id String @id @default(uuid()) @db.Uuid
+  serialNo String? @unique
+  areaId String @db.Uuid
+  submissionId String @db.Uuid
+  submission DeliverableVersion @relation("PublicationTarget", fields: [submissionId, areaId], references: [id, areaId], onDelete: Restrict)
+  priorReleaseId String? @db.Uuid
+  priorRelease DeliverableVersion? @relation("PublicationPrior", fields: [priorReleaseId, areaId], references: [id, areaId], onDelete: Restrict)
+  title String
+  note String?
+  attachments Json?
+  status String @default("PENDING")
+  createdAt DateTime @default(now())
+  approvedAt DateTime?
+
+  @@index([submissionId, createdAt])
+}
+
+model DesignReviewEvent {
+  id                   String             @id @default(uuid()) @db.Uuid
+  deliverableVersionId String             @db.Uuid
+  action               DesignReviewAction
+  note                 String?
+  createdAt            DateTime           @default(now())
+  deliverable          DeliverableVersion @relation(fields: [deliverableVersionId], references: [id])
+
+  @@index([deliverableVersionId, createdAt])
+}
+
+enum SiteIssueSource {
+  PC
+  MOBILE
+  CLASH_DEMO
+}
+
+enum SiteIssueStatus {
+  OPEN
+  IN_PROGRESS
+  VERIFYING
+  RESOLVED
+}
+
+model SiteIssue {
+  evidence Json?
+  serialNo String? @unique
+  id                   String             @id @default(uuid()) @db.Uuid
+  deliverableVersionId String             @db.Uuid
+  componentId          String?            @db.Uuid
+  source               SiteIssueSource
+  status               SiteIssueStatus    @default(OPEN)
+  title                String
+  description          String?
+  sender               String?
+  resolution           String?
+  submittedBy String? @db.Uuid
+  revisionTaskId String? @db.Uuid
+  revisionTask DesignTask? @relation(fields: [revisionTaskId], references: [id])
+  activity SiteActivity?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  deliverable          DeliverableVersion @relation(fields: [deliverableVersionId], references: [id])
+  component            ModelComponent?    @relation(fields: [componentId], references: [id])
+
+  @@index([deliverableVersionId, createdAt])
+}
+
+model SiteProgressEvent {
+  serialNo String? @unique
+  id                   String             @id @default(uuid()) @db.Uuid
+  deliverableVersionId String             @db.Uuid
+  percent              Int
+  note                 String?
+  createdAt            DateTime           @default(now())
+  deliverable          DeliverableVersion @relation(fields: [deliverableVersionId], references: [id])
+
+  @@index([deliverableVersionId, createdAt])
+}
+
+model SiteProgress {
+  deliverableVersionId String             @id @db.Uuid
+  percent              Int
+  note                 String?
+  updatedAt            DateTime           @updatedAt
+  deliverable          DeliverableVersion @relation(fields: [deliverableVersionId], references: [id])
+}
+
+model ProjectDocumentSequence {
+  projectId String @id @db.Uuid
+  value BigInt
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Account {
+  id String @id @default(uuid()) @db.Uuid
+  username String @unique
+  name String
+  password String
+  admin Boolean @default(false)
+  enabled Boolean @default(true)
+  grants AccessGrant[]
+  sessions LoginSession[]
+  approvals ApprovalCase[]
+  assignedDesignTasks DesignTask[] @relation("DesignAssignee")
+  dispatchedDesignTasks DesignTask[] @relation("DesignAssigner")
+  submittedDesignVersions DeliverableVersion[] @relation("DesignSubmissionAuthor")
+}
+model LoginSession {
+  hash String @id
+  accountId String @db.Uuid
+  expiresAt DateTime
+  preview Boolean @default(false)
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  @@index([accountId])
+  @@index([expiresAt])
+}
+model AccessRole {
+  code String @id
+  name String
+  permissions String[]
+  policy Json?
+  grants AccessGrant[]
+}
+model AccessGrant {
+  id String @id @default(uuid()) @db.Uuid
+  accountId String @db.Uuid
+  projectId String @db.Uuid
+  areaId String? @db.Uuid
+  roleCode String
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  area Area? @relation(fields: [areaId], references: [id], onDelete: Cascade)
+  role AccessRole @relation(fields: [roleCode], references: [code])
+  @@index([accountId, projectId, areaId])
+}
+model ApprovalTemplate {
+  projectId String @db.Uuid
+  kind String
+  revision Int @default(1)
+  steps Json
+  settings Json?
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  @@id([projectId, kind])
+}
+model ApprovalCase {
+  serialNo String? @unique
+  id String @id @default(uuid()) @db.Uuid
+  areaId String @db.Uuid
+  kind String
+  subjectId String @db.Uuid
+  title String
+  ownerId String? @db.Uuid
+  revision Int
+  round Int @default(1)
+  stage Int @default(0)
+  status String @default("PENDING")
+  steps Json
+  settings Json?
+  cursor Int @default(0)
+  assigneeId String? @db.Uuid
+  payload Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  area Area @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  owner Account? @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  events ApprovalAction[]
+  copies ApprovalCopy[]
+  @@unique([kind, subjectId, round])
+  @@index([areaId, kind, status])
+}
+model ApprovalAction {
+  id String @id @default(uuid()) @db.Uuid
+  caseId String @db.Uuid
+  actorId String @db.Uuid
+  actorName String
+  stage Int
+  action String
+  note String?
+  turn Int?
+  targetId String? @db.Uuid
+  targetName String?
+  targetStage Int?
+  createdAt DateTime @default(now())
+  case ApprovalCase @relation(fields: [caseId], references: [id], onDelete: Restrict)
+  @@unique([caseId, turn])
+}
+model ApprovalCopy {
+  caseId String @db.Uuid
+  accountId String @db.Uuid
+  stepKey Int
+  name String
+  fields Json?
+  createdAt DateTime @default(now())
+  case ApprovalCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  @@id([caseId, accountId, stepKey])
+  @@index([accountId])
+}
+model OperationLog {
+  id String @id @default(uuid()) @db.Uuid
+  actorId String? @db.Uuid
+  actorName String?
+  action String
+  target String
+  detail String?
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}
+model PlatformSetting {
+  key String @id
+  value String
+}
+model StockDocument {
+  serialNo String? @unique
+  id String @id @default(uuid()) @db.Uuid
+  areaId String @db.Uuid
+  releaseId String? @db.Uuid
+  destinationAreaId String? @db.Uuid
+  draftId String? @db.Uuid
+  lineKey String
+  parentId String? @db.Uuid
+  componentId String? @db.Uuid
+  kind String
+  number String
+  batchCode String?
+  materialCode String
+  materialName String
+  unit String
+  specification String?
+  qty Decimal @db.Decimal(20, 6)
+  lossQty Decimal? @db.Decimal(20, 6)
+  bookQty Decimal? @db.Decimal(20, 6)
+  procurementReason String?
+  arrivalOutcome String?
+  evidence Json?
+  sourceName String?
+  stockReason String?
+  note String?
+  location String?
+  status String @default("PENDING")
+  createdAt DateTime @default(now())
+  area Area @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  destinationArea Area? @relation("StockDestination", fields: [destinationAreaId], references: [id], onDelete: Restrict)
+  release DeliverableVersion? @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+  draft ProcurementDraft? @relation(fields: [draftId], references: [id], onDelete: Restrict)
+  parent StockDocument? @relation("StockChain", fields: [parentId], references: [id], onDelete: Restrict)
+  children StockDocument[] @relation("StockChain")
+  component ModelComponent? @relation(fields: [componentId], references: [id], onDelete: Restrict)
+  @@unique([areaId, number])
+  @@index([areaId, batchCode])
+  @@index([parentId, kind, status])
+  @@index([destinationAreaId])
+}
+model CatalogRevision {
+  id String @id @default(uuid()) @db.Uuid
+  kind String
+  recordId String @db.Uuid
+  snapshot Json
+  actorId String @db.Uuid
+  createdAt DateTime @default(now())
+  @@index([kind, recordId, createdAt])
+}
+model SiteActivity {
+  evidence Json?
+  serialNo String? @unique
+  id String @id @default(uuid()) @db.Uuid
+  releaseId String @db.Uuid
+  kind String
+  title String
+  status String @default("PENDING")
+  source String
+  data Json
+  issueId String? @unique @db.Uuid
+  issue SiteIssue? @relation(fields: [issueId], references: [id])
+  release DeliverableVersion @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+  workPackageId String? @db.Uuid
+  workPackage DashboardWorkPackage? @relation(fields:[workPackageId],references:[id],onDelete:Restrict)
+  workDate DateTime? @db.Date
+  workQuantity Decimal? @db.Decimal(20,6)
+  workApprovedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([releaseId, kind, status])
+  @@index([workPackageId,status,workDate])
+}
+model ConstructionTask {
+  id          String @id @default(uuid()) @db.Uuid
+  serialNo    String? @unique
+  releaseId   String @db.Uuid
+  assigneeId  String @db.Uuid
+  assignee    String
+  creatorId   String @db.Uuid
+  creator     String
+  title       String
+  requirements String
+  dueDate     DateTime? @db.Date
+  status      String @default("OPEN")
+  completedAt DateTime?
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(now())
+  release     DeliverableVersion @relation(fields:[releaseId], references:[id], onDelete:Restrict)
+  components  ConstructionTaskComponent[]
+  workPackage DashboardWorkPackage?
+  @@index([releaseId, status])
+}
+
+model DashboardCamera {
+  id           String   @id @default(uuid()) @db.Uuid
+  areaId       String   @db.Uuid
+  area         Area     @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  channel      String
+  name         String
+  installation String
+  coverage     Json
+  state        String
+
+  @@unique([areaId,channel])
+}
+
+model DashboardWorkPackage {
+  id        String           @id @default(uuid()) @db.Uuid
+  taskId    String           @unique @db.Uuid
+  task      ConstructionTask @relation(fields: [taskId], references: [id], onDelete: Restrict)
+  workStep  String
+  unit      String
+  total     Decimal          @db.Decimal(20,6)
+  plan      Json
+  createdAt DateTime         @default(now())
+  reports   SiteActivity[]
+}
+
+model ConstructionTaskComponent {
+  taskId      String           @db.Uuid
+  componentId String           @db.Uuid
+  task        ConstructionTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  component   ModelComponent   @relation(fields: [componentId], references: [id], onDelete: Restrict)
+
+  @@id([taskId, componentId])
+  @@index([componentId])
+}

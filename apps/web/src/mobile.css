@@ -1,0 +1,125 @@
+
+.phone-nav, .preview-trigger > svg { display: none; }
+
+@media (max-width: 700px) {
+  .shell:not(.dashboard-shell) {
+    --phone-bar-height: 60px;
+    --workspace-top: calc(var(--header-height) + env(safe-area-inset-top));
+  }
+  .shell:not(.dashboard-shell) .shell-body {
+    padding-bottom: calc(var(--phone-bar-height) + env(safe-area-inset-bottom) + 8px);
+  }
+  .shell:not(.dashboard-shell) .app-header {
+    height: var(--workspace-top);
+    padding-top: env(safe-area-inset-top);
+  }
+  .shell .app-header .open-mobile,
+  .shell:not(.dashboard-shell) .workspace-bar { display: none; }
+  .shell .app-header .preview-trigger { min-width: 34px; }
+  .shell .app-header .preview-trigger > svg { display: block; }
+  .shell .app-header .preview-trigger > span { display: none; }
+  .shell .rail { width: min(350px, 91vw); padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  .shell .rail :is(.rail-link,.rail-submenu a,.rail-expand) { min-height: 43px; }
+
+  .phone-nav {
+    position: fixed; z-index: 24; inset: auto 0 0; min-height: var(--phone-bar-height);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+    padding: 5px max(8px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    border-top: 1px solid var(--line); box-shadow: 0 -4px 20px #132c5410;
+    background: var(--surface);
+  }
+  .phone-nav > :is(a,button) {
+    min-height: 49px; display: grid; place-items: center; align-content: center; gap: 2px;
+    padding: 3px 1px; border: 0; border-radius: 8px; background: transparent; color: var(--muted);
+    font-size: 12px; line-height: 1.25; font-weight: 650; text-align: center;
+  }
+  .phone-nav > :is([aria-current="page"],.phone-nav-current) { color: var(--blue); background: var(--blue-soft); }
+  .phone-nav-icon { position: relative; display: flex; }
+  .phone-nav-icon .nav-badge {
+    position: absolute; top: -4px; left: 15px; min-width: 16px; height: 16px; padding-inline: 3px;
+    margin: 0; border: 1px solid var(--surface); font-size: 10px;
+  }
+
+  .shell .main .button, :is(.record-dialog,.submission-dialog) .button { min-height: 42px; }
+  .shell .main :is(.form-fields,.panel-heading,.operation-page,.scope-panel,.inbox-toolbar) :is(select,input:not([type="file"],[type="radio"],[type="checkbox"],[type="range"])),
+  :is(.submission-dialog,.record-dialog) .record-form :is(select,input:not([type="file"],[type="radio"],[type="checkbox"],[type="range"]),textarea) {
+    max-width: 100%; min-height: 42px; font-size: 16px;
+  }
+  .main :is(.table-scroll,.demand-table-wrap,.smart-table) {
+    min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain;
+  }
+  .main .table-scroll:has(.material-ledger)::before {
+    content: "左右滑动查看完整物料台账";
+    display: block; position: sticky; left: 0; padding: 7px 12px;
+    font-size: 12px; color: var(--muted); background: var(--surface-soft);
+  }
+
+  .main table.phone-records { display: block; width: 100%; min-width: 0; }
+  .phone-records > thead {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .phone-records > tbody { display: grid; gap: 8px; padding: 9px; background: var(--surface-soft); }
+  .shell .phone-records > tbody > tr {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 10px; row-gap: 6px;
+    padding: 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  }
+  .shell .phone-records > tbody > tr > td {
+    display: block; padding: 0; border: 0; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; white-space: normal;
+  }
+  .phone-records > tbody > tr > :is(:first-child,[data-phone-title],[data-phone-wide],:last-child) { grid-column: 1 / -1; }
+  .phone-records td[data-phone-label]::before {
+    content: attr(data-phone-label); display: block; margin-bottom: 2px; color: var(--muted); font-size: 11px;
+  }
+  .phone-records > tbody > tr > td:last-child { padding-top: 7px; border-top: 1px solid var(--line); }
+  .phone-records > tbody > tr > td:last-child > .actions { flex-wrap: wrap; }
+  .phone-records .inventory-row-action { min-height: 42px; padding-inline: 7px; }
+
+  .main .inbox-layout { grid-template-columns: minmax(0,1fr); gap: 9px; }
+  .main .inbox-folders { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 7px; }
+  .main .inbox-folders button { grid-template-columns: 17px minmax(0,1fr) auto; min-height: 42px; padding: 6px; gap: 5px; }
+  .main .inbox-toolbar { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 10px; gap: 7px; }
+  .main .inbox-toolbar :is(select,input) { width: 100%; min-width: 0; }
+  .main .inbox-toolbar :is(h2,input) { grid-column: 1 / -1; }
+
+  dialog.submission-dialog:not(.submission-drawer) {
+    inset: auto 0 0; width: 100%; max-width: 100%; max-height: 92dvh; margin: 0;
+    border-inline: 0; border-bottom: 0; border-radius: 14px 14px 0 0;
+  }
+  .submission-dialog:not(.submission-drawer) .submission-body { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+  .record-dialog > .record-dialog-content > header { padding: 10px 13px; }
+  :is(.record-dialog,.submission-dialog) header .icon-button { min-width: 42px; min-height: 42px; }
+  .record-dialog .record-detail { padding: 13px; }
+  .submission-dialog .submission-body .form-fields { grid-template-columns: minmax(0, 1fr); }
+  .record-dialog :is(pre,code) { max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
+}
+
+@media (max-width: 700px) {
+  main.screen-board.progress-overview.project-cockpit { --overview-base-canvas-height: clamp(255px,36dvh,360px); }
+  .screen-board.project-cockpit .overview-grid {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "model" "risk" "progress";
+  }
+  .project-cockpit .overview-toolbar { flex-wrap: wrap; white-space: normal; }
+  .project-cockpit .overview-toolbar .dash-button,
+  .project-cockpit .overview-floor-select { min-height: 39px; }
+  .project-cockpit .overview-toolbar .cockpit-lens { display: none; }
+  .project-cockpit .overview-grid .overview-right > .overview-risks,
+  .project-cockpit .overview-grid .overview-right > .overview-part { grid-row: 1; }
+  .project-cockpit .overview-risks .overview-risk-list button { min-height: 48px; }
+  .project-cockpit .overview-fold { width: 38px; height: 36px; }
+  .project-cockpit .overview-timeline { overflow: auto; }
+  .project-cockpit .overview-timeline li { min-width: 83px; }
+  .project-cockpit .ifc-stage-corners .dash-button { min-width: 37px; min-height: 37px; }
+}
+
+@media (max-width: 560px) {
+  .project-cockpit .overview-scope {
+    display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr) auto;
+    gap: 4px 9px; padding: 7px 9px; line-height: 1.25;
+  }
+  .project-cockpit .overview-scope > svg { grid-column: 3; grid-row: 1 / span 2; }
+  .project-cockpit .overview-kpis .overview-kpi { min-height: 62px; padding-block: 6px; }
+  .project-cockpit .overview-kpi small { font-size: 11px; line-height: 1.18; }
+  .project-cockpit .overview-kpi strong { font-size: clamp(20px,6vw,25px); margin-block: 3px; }
+}

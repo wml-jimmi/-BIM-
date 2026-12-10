@@ -1,0 +1,47 @@
+{
+  "name": "curtain-design-platform",
+  "version": "7.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "db:local": "node scripts/postgres.mjs",
+    "db:generate": "prisma generate --schema database/schema.prisma",
+    "db:migrate": "prisma migrate deploy --schema database/schema.prisma",
+    "seed:demo": "node database/seed.mjs",
+    "dev:api": "tsc -p apps/api/tsconfig.json && node --env-file-if-exists=.env apps/api/dist/main.js",
+    "dev:web": "vite --config apps/web/vite.config.ts",
+    "dev": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "tsc -p apps/api/tsconfig.json",
+    "build:web": "vue-tsc --noEmit -p apps/web/tsconfig.json && vite build --config apps/web/vite.config.ts",
+    "verify:stage0": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.27",
+    "@nestjs/core": "^11.1.27",
+    "@nestjs/platform-express": "^11.1.27",
+    "@prisma/client": "6.19.3",
+    "embedded-postgres": "17.12.0-beta.19",
+    "exceljs": "4.4.0",
+    "reflect-metadata": "^0.2.2",
+    "rhino3dm": "8.35.0",
+    "rxjs": "^7.8.2",
+    "three": "0.187.0",
+    "vue": "^3.5.24",
+    "vue-router": "^4.6.3",
+    "web-ifc": "0.0.81"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "concurrently": "^9.2.1",
+    "playwright-core": "^1.56.1",
+    "prisma": "6.19.3",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2",
+    "vue-tsc": "^3.1.3"
+  }
+}

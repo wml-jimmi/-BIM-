@@ -1,0 +1,57 @@
+.project-phases { padding: 14px 16px 15px; }
+.phase-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; margin-bottom: 11px; }
+.phase-heading h2, .guided-next h2 { margin: 0; font-size: 16px; }
+.phase-heading > span, .phase-branches > span { color: var(--muted); font-size: 12px; }
+.phase-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; padding: 0; margin: 0; list-style: none; }
+.phase-track li { position: relative; min-width: 0; }
+.phase-track a { display: flex; min-height: 57px; height: 100%; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+.phase-track a:hover, .phase-branches a:hover, .guide-step a:hover { border-color: var(--blue-mid); background: var(--blue-soft); }
+.phase-track .phase-current a { border-color: var(--blue); background: var(--blue-soft); }
+.phase-number { display: grid; flex: 0 0 23px; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: var(--cream); color: var(--blue); font-size: 12px; font-weight: 700; }
+.phase-current .phase-number { background: var(--blue); color: white; }
+.phase-label { min-width: 0; }
+.phase-label strong, .phase-label small { display: block; overflow-wrap: anywhere; }
+.phase-label strong { color: var(--blue-dark); }
+.phase-label small { margin-top: 1px; font-size: 11px; }
+.phase-arrow { position: absolute; top: calc(50% - 7px); right: -12px; z-index: 1; color: var(--muted); pointer-events: none; }
+.phase-branches { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.phase-branches a { border: 1px solid var(--line); color: var(--blue); border-radius: 6px; padding: 4px 8px; font-size: 12px; }
+.phase-branches .branch-current { background: var(--blue); color: white; border-color: var(--blue); }
+.phase-branches .branch-current:hover { background: var(--blue-mid); color: white; }
+.guided-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 18px; padding: 13px 16px; margin: 0; border: 1px solid #cbd6ef; border-left: 4px solid var(--blue); border-radius: 10px; background: #f7f9ff; }
+.guided-next p { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+.guide-panel { padding: 12px 16px 0; }
+.guide-panel .guide-notes { margin-bottom: 0; }
+.module-guide > summary, .guided-context summary { color: var(--blue); cursor: pointer; }
+.module-guide > summary { padding: 12px 0; font-weight: 680; }
+.guide-notes { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; margin: 0 0 12px; padding: 9px 12px; border-radius: 8px; background: var(--cream); }
+.guide-notes dt { font-weight: 650; color: var(--blue); }
+.guide-notes dd { margin: 0; color: var(--ink); }
+.guide-steps { margin: 0; padding: 0 0 12px; list-style: none; }
+.guide-step { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 8px 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.guide-step h3 { color: var(--ink); margin: 0; font-size: 14px; }
+.guide-step p { color: var(--muted); margin: 4px 0 0; }
+.guide-step .guide-result { color: var(--ink); }
+.guide-practice { display: flex; flex-wrap: wrap; gap: 7px 12px; align-items: center; border-top: 1px solid var(--line); padding: 9px 0 12px; }
+.guide-practice span { color: var(--muted); }
+.guided-context { margin: 0 0 12px; padding: 8px 11px; border: 1px solid var(--cream-line); border-radius: 8px; background: #fffdf8; }
+.guided-context > div { display: flex; flex-wrap: wrap; gap: 5px 14px; align-items: baseline; }
+.guided-context > div > span { color: var(--blue); font-weight: 650; }
+.guided-context a { color: var(--blue); text-decoration: underline; }
+.guided-context details { margin-top: 4px; }
+.guided-context details p { color: var(--muted); margin: 5px 0 0; }
+.guide-area-help { color: var(--muted); margin: 0 0 12px; }
+#area-workspace { scroll-margin-top: calc(var(--workspace-top) + 12px); }
+.area-tile.guided-area-current { border-color: #8096ce; background: #f7f9ff; }
+@media (max-width: 1000px) {
+  .phase-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phase-track li:nth-child(2) .phase-arrow { display: none; }
+}
+@media (max-width: 620px) {
+  .project-phases { padding: 10px; }
+  .phase-track a { gap: 5px; padding-inline: 5px; }
+  .phase-label strong { font-size: 12px; }
+  .phase-label small { font-size: 10px; }
+  .guide-step { grid-template-columns: auto minmax(0, 1fr); }
+  .guide-step > a { grid-column: 2; justify-self: start; }
+}

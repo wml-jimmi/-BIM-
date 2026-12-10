@@ -1,0 +1,2 @@
+ALTER TABLE "AccessRole" ADD COLUMN "policy" JSONB;
+ALTER TABLE "LoginSession" ADD COLUMN "preview" BOOLEAN NOT NULL DEFAULT false;

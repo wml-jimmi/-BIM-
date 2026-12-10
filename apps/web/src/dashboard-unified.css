@@ -1,0 +1,46 @@
+.project-cockpit .overview-project-bar{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin:10px 0 9px;
+}
+.project-cockpit .overview-scope{min-width:0;width:100%;min-height:38px;padding:7px 11px}
+.project-cockpit .overview-scope svg{margin-left:auto}
+.project-cockpit .overview-links{display:flex;justify-content:flex-end;align-items:center;gap:7px;width:auto;min-width:0;flex-wrap:nowrap}
+.project-cockpit .overview-links>.dash-button,.project-cockpit .overview-topics>summary{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-height:36px;margin:0;
+  padding:0 10px;line-height:1.2;white-space:nowrap;box-sizing:border-box;font-weight:560;
+}
+.project-cockpit .overview-links>.dash-button svg,.project-cockpit .overview-topics>summary svg{flex:none}
+.project-cockpit .overview-topics{margin:0;align-self:center}
+.project-cockpit .overview-topics[open]>summary{background:#1b415c;border-color:#5c9ab8}
+.project-cockpit .overview-topic-list{
+  width:190px;z-index:44;padding:6px;gap:2px;border-radius:9px;inset:calc(100% + 6px) 0 auto auto;
+}
+.project-cockpit .overview-topic-list button{
+  min-height:35px;white-space:normal;line-height:1.28;border:1px solid transparent;
+}
+.project-cockpit .overview-topic-list button:is(:hover,:focus-visible){background:#1c405c;border-color:#3b657f}
+.project-cockpit .overview-topic-list button:disabled{opacity:.55;cursor:default}
+.project-cockpit .cockpit-layout-tools{min-height:28px;margin-bottom:6px}
+.project-cockpit .cockpit-layout-tools .cockpit-layout-reset{min-height:27px;padding-block:3px}
+.project-cockpit .cockpit-source-note{font-size:.71rem;color:#8eacc3}
+.cockpit-video-inner{width:min(100%,960px);margin:auto}
+.cockpit-video-inner .smart-media{padding:0;overflow-wrap:anywhere}
+.cockpit-video-inner .smart-media-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.cockpit-video-inner .smart-media-bar label{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+.cockpit-video-inner .smart-media-bar select.cockpit-select,.cockpit-video-inner .smart-media-bar select{
+  padding:5px 9px;max-width:100%;min-height:32px;border:1px solid #486885;border-radius:6px;background:#142a3e;color:#e9f6fc;
+}
+.cockpit-video-inner canvas{width:100%;height:auto;background:#091827;border:1px solid #426480;border-radius:8px}
+.cockpit-topic-dialog .smart-meters{gap:8px;padding:10px 13px}
+.cockpit-topic-dialog .smart-meters button{min-height:64px;min-width:0;white-space:normal}
+.cockpit-topic-dialog .smart-meters button strong{font-variant-numeric:tabular-nums;font-size:1.18rem}
+.cockpit-topic-dialog .smart-mon-status{font-size:.71rem;color:#a5c6d9}
+.cockpit-topic-dialog .smart-mon-status[data-limit=true]{color:#ffc694}
+.cockpit-inspections h3{margin:5px 0 6px;font-size:.9rem}
+@media(max-width:950px){
+  .project-cockpit .overview-project-bar{grid-template-columns:minmax(0,1fr)}
+  .project-cockpit .overview-links{justify-content:flex-start;flex-wrap:wrap}
+  .project-cockpit .overview-topic-list{inset:calc(100% + 6px) auto auto 0}
+}
+@media(max-width:420px){.project-cockpit .overview-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-cockpit .overview-topics>summary{width:100%}.project-cockpit .overview-topic-list{right:0;left:auto}}
+

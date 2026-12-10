@@ -1,0 +1,71 @@
+{
+  "project": {
+    "code": "CW-DEMO-01",
+    "name": "幕墙示例项目"
+  },
+  "area": {
+    "code": "SOUTH-A01",
+    "name": "南立面 A-01"
+  },
+  "versions": [
+    {
+      "model": {
+        "modelCode": "SOUTH-MODEL",
+        "version": 1,
+        "name": "南立面模型",
+        "components": [
+          {
+            "code": "GL-01",
+            "name": "玻璃面板"
+          },
+          {
+            "code": "M-01",
+            "name": "立柱"
+          }
+        ]
+      },
+      "deliverable": {
+        "code": "SOUTH-PACKAGE",
+        "version": 1,
+        "title": "南立面施工图与模型",
+        "status": "REJECTED"
+      }
+    },
+    {
+      "model": {
+        "modelCode": "SOUTH-MODEL",
+        "version": 2,
+        "name": "南立面模型",
+        "components": [
+          {
+            "code": "GL-01",
+            "name": "玻璃面板"
+          },
+          {
+            "code": "M-01",
+            "name": "立柱"
+          },
+          {
+            "code": "BR-01",
+            "name": "连接件"
+          }
+        ]
+      },
+      "deliverable": {
+        "code": "SOUTH-PACKAGE",
+        "version": 2,
+        "title": "南立面施工图与模型",
+        "status": "PUBLISHED"
+      }
+    }
+  ],
+  "material": {
+    "code": "MAT-GLASS",
+    "name": "幕墙玻璃面板",
+    "unit": "块"
+  },
+  "batch": {
+    "code": "B01",
+    "received": "48.000"
+  }
+}

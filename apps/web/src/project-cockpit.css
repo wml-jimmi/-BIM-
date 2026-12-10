@@ -1,0 +1,119 @@
+
+.screen-board.progress-overview.project-cockpit {
+  --dash-bg: #071421;
+  --dash-line: #29465b;
+  --dash-accent: #8bd9f5;
+  --overview-panel: #0d2133;
+  --overview-base-canvas-height: clamp(265px,calc(100dvh - var(--dash-shell-space) - 517px),810px);
+  background: radial-gradient(ellipse at 50% 4%, #153753 0%, #0a1b2b 48%, transparent 75%), var(--dash-bg);
+}
+.screen-board.project-cockpit:is(:fullscreen,.dashboard-shell *) {
+  --overview-base-canvas-height: clamp(272px,calc(100dvh - 505px),810px);
+}
+.project-cockpit .overview-header { min-height: 60px; }
+.project-cockpit .overview-header h1 { letter-spacing: .05em; }
+.project-cockpit .dash-updated { display: inline-flex; align-items: center; gap: 6px; }
+.project-data-dot {
+  flex: none; width: 6px; height: 6px; border-radius: 50%;
+  background: #6ee0c6; box-shadow: 0 0 8px #6ee0c65e;
+}
+.project-cockpit .overview-kpi {
+  min-height: 82px; padding-block: 8px;
+  background: linear-gradient(138deg,#142e45,#0c1e2f 84%);
+  box-shadow: inset 0 2px #4486ac38;
+}
+.project-cockpit .overview-kpi:hover,.project-cockpit .overview-kpi[aria-pressed="true"] {
+  background: #193951;
+}
+.project-cockpit .overview-kpi.overview-warning { box-shadow: inset 0 2px #d7795438; }
+.project-cockpit .overview-grid {
+  grid-template-columns: minmax(175px,1fr) minmax(0,2.95fr) minmax(178px,1fr);
+  gap: 10px;
+}
+.project-cockpit .overview-progress,.project-cockpit .overview-center,.project-cockpit .overview-right {
+  display: grid; gap: 10px; align-content: start;
+}
+.project-cockpit .dash-card > header,.project-cockpit .cockpit-model-heading { min-height: 37px; border-bottom-color: #233d52; }
+.project-cockpit .overview-grid .dash-card {
+  border-radius: 8px; box-shadow: inset 0 1px #5c9cc02e;
+}
+.project-cockpit .overview-panel-body { padding-block: 7px; }
+.project-cockpit .overview-panel-link { margin-bottom: 8px; }
+.project-cockpit .cockpit-trend-tabs { width: max-content; max-width: 100%; margin: 0 0 7px; }
+.project-cockpit .cockpit-trend-tabs button { padding: 4px 7px; }
+.project-cockpit .overview-trend .smart-trend svg { height: clamp(65px,9vh,108px); }
+.project-cockpit .overview-floor-panel .cockpit-floor-list {
+  max-height: clamp(118px,calc(var(--overview-canvas-height) - 315px),270px);
+}
+.project-cockpit .overview-trend-folded .overview-floor-panel .cockpit-floor-list {
+  max-height: clamp(170px,calc(var(--overview-canvas-height) - 185px),400px);
+}
+.project-cockpit .cockpit-task-status .screen-ring { padding-left: 4px; }
+.project-cockpit .cockpit-task-status .screen-ring-dial { width: clamp(52px,4vw,76px); background-color: #152f47; }
+.project-cockpit .cockpit-task-status .screen-ring-dial span { background: var(--overview-panel); }
+.project-cockpit .cockpit-model-heading {
+  display: flex; align-items: center; gap: 12px; padding: 8px 10px;
+  background: linear-gradient(100deg,#15354c,#102638 82%);
+}
+.cockpit-model-title { min-width: 0; display: flex; align-items: center; gap: 8px; flex: 1; }
+.cockpit-model-title svg { flex: none; color: var(--dash-accent); }
+.cockpit-model-title div { min-width: 0; }
+.project-cockpit .cockpit-model-title :is(h2,p) { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-cockpit .cockpit-model-title h2 { font-size: 15px; }
+.project-cockpit .cockpit-model-title p,.cockpit-model-revision { color: var(--dash-muted); font-size: 11px; }
+.cockpit-model-revision { white-space: nowrap; }
+.project-cockpit .cockpit-workbench-link { flex: none; color: #adecff; }
+.project-cockpit .overview-toolbar { padding-block: 5px; min-height: 39px; }
+.project-cockpit .overview-toolbar .dash-button,.project-cockpit .overview-floor-select { min-height: 28px; }
+.project-cockpit .cockpit-lens { padding-left: 6px; border-left: 1px solid var(--dash-line); }
+.project-cockpit .overview-right > .cockpit-insight { padding: 0 10px 7px; }
+.project-cockpit .overview-right > .cockpit-insight > header { margin: 0 -10px 7px; }
+.project-cockpit .overview-right > .cockpit-insight .dash-muted { margin: 5px 0 0; font-size: 11px; line-height: 1.45; }
+.project-cockpit .cockpit-insight .screen-mini-stats { margin-bottom: 7px; }
+.project-cockpit .cockpit-insight .screen-mini-stats > div { background: #122b41; border-left-color: #427fa1; }
+.project-cockpit .cockpit-insight .smart-trend { padding: 0; }
+.project-cockpit .cockpit-insight .smart-trend svg { height: clamp(53px,7vh,87px); }
+.project-cockpit :is(.overview-risks,.overview-part) {
+  max-height: clamp(190px,calc(var(--overview-canvas-height) - 115px),490px);
+}
+.project-cockpit .overview-risks .overview-risk-list button { min-height: 51px; }
+.project-cockpit .overview-risk-caption { display: none; }
+.project-cockpit .overview-risk-list strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.project-cockpit .overview-milestones > header { min-height: 32px; }
+.project-cockpit .overview-timeline { padding-block: 8px 9px; }
+@media (max-height: 830px) and (min-width: 981px) {
+  .screen-board.project-cockpit:is(:fullscreen,.dashboard-shell *) {
+    --overview-base-canvas-height: clamp(272px,calc(100dvh - 470px),355px);
+  }
+  .project-cockpit .overview-header { min-height: 49px; }
+  .project-cockpit .overview-kpi { min-height: 68px; padding-block: 6px; }
+  .project-cockpit .overview-kpi small { line-height: 1.25; }
+  .project-cockpit .overview-kpi strong { margin-block: 2px 3px; }
+  .project-cockpit .overview-grid,.project-cockpit .overview-progress,.project-cockpit .overview-center,.project-cockpit .overview-right { gap: 7px; }
+  .project-cockpit .overview-floor-panel .cockpit-floor-list { max-height: 112px; }
+  .project-cockpit .overview-floor-panel .cockpit-floor-row { padding-block: 5px; }
+  .project-cockpit .overview-trend .smart-trend { padding: 0; }
+  .project-cockpit .overview-trend .smart-trend svg { height: 56px; }
+  .project-cockpit .smart-trend-dates button { min-height: 22px; padding-block: 2px; }
+  .project-cockpit .overview-panel-body { padding-block: 5px; }
+  .project-cockpit .overview-panel-link { min-height: 24px; margin-bottom: 5px; }
+  .project-cockpit .cockpit-task-status .screen-ring-legend { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 9px; }
+  .project-cockpit .overview-risks { max-height: clamp(195px,calc(var(--overview-canvas-height) - 91px),230px); }
+  .project-cockpit .overview-risks .overview-panel-body { display: flex; flex-direction: column; }
+  .project-cockpit .overview-risk-breakdown { order: 1; margin: 8px 0 0; }
+  .project-cockpit .overview-risks .overview-risk-list button { min-height: 45px; }
+}
+@media (max-width: 980px) {
+  .screen-board.progress-overview.project-cockpit,.screen-board.project-cockpit:is(:fullscreen,.dashboard-shell *) {
+    --overview-base-canvas-height: clamp(255px,52dvh,515px);
+  }
+  .project-cockpit .overview-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-areas: "model model" "progress risk";
+  }
+  .project-cockpit :is(.overview-risks,.overview-part) { max-height: 365px; }
+}
+@media (max-width: 560px) {
+  .project-cockpit .dash-updated,.project-cockpit .cockpit-model-revision { display: none; }
+  .project-cockpit .overview-grid { grid-template-columns: minmax(0,1fr); grid-template-areas: "model" "progress" "risk"; }
+}

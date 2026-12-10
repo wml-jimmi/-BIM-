@@ -1,0 +1,14 @@
+{
+  "standard": {
+    "code": "STD-DEMO-01",
+    "revision": "V1",
+    "name": "玻璃面板选材规则（演示）",
+    "notes": "内部演示资料，用于验证引用。"
+  },
+  "component": {
+    "code": "TYPE-GLASS",
+    "name": "玻璃面板类型",
+    "category": "面板",
+    "notes": "南立面样例构件类型。"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "components": [
+    {
+      "code": "GL-01",
+      "name": "玻璃面板一",
+      "row": 1,
+      "column": 1,
+      "componentTypeCode": "TYPE-GLASS"
+    },
+    {
+      "code": "GL-02",
+      "name": "玻璃面板二",
+      "row": 1,
+      "column": 2,
+      "componentTypeCode": "TYPE-GLASS"
+    },
+    {
+      "code": "M-01",
+      "name": "立柱",
+      "row": 2,
+      "column": 1
+    }
+  ]
+}

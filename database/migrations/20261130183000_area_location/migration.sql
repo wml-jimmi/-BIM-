@@ -1,0 +1,1 @@
+ALTER TABLE "Area" ADD COLUMN "building" TEXT, ADD COLUMN "facade" TEXT;
